@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyMate - your simple student study planner">
+  <title>StudyMate | Student Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyMate home">
+        <span class="brand-icon">🎓</span>
+        <span><strong>StudyMate</strong><small>Study smart, achieve more ✨</small></span>
+      </a>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-link" data-page="tasks"><span>☑</span>My Tasks</button>
+        <button class="nav-link" data-page="timetable"><span>▦</span>Timetable</button>
+        <button class="nav-link" data-page="notes"><span>▤</span>Study Notes</button>
+        <button class="nav-link" data-page="focus"><span>◷</span>Focus Timer</button>
+      </nav>
+      <div class="sidebar-tip">
+        <span class="tip-spark">✦</span>
+        <p>Small steps every day lead to big results.</p>
+        <span class="tip-books">📚</span>
+      </div>
+      <div class="sidebar-bottom"><span class="online-dot"></span> Your study space</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="top-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search tasks and notes..."></div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+          <div class="avatar" title="Student profile">S</div>
+        </div>
+      </header>
+
+      <section class="page active-page" id="dashboardPage">
+        <div class="welcome-row">
+          <div class="welcome-copy">
+            <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+            <h1>Good day, <span id="welcomeName">Student</span>! <span class="wave">👋</span></h1>
+            <p>Let's make today productive. One task at a time.</p>
+          </div>
+          <div class="date-chip">▦ <span id="todayDate"></span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card lilac"><div class="stat-icon">☷</div><div><strong id="totalTasks">0</strong><span>Total tasks</span></div></article>
+          <article class="stat-card mint"><div class="stat-icon">✓</div><div><strong id="completedTasks">0</strong><span>Completed</span></div></article>
+          <article class="stat-card pink"><div class="stat-icon">◷</div><div><strong id="pendingTasks">0</strong><span>Pending</span></div></article>
+          <article class="stat-card peach"><div class="stat-icon">⌛</div><div><strong id="studyHours">0h</strong><span>Study goal today</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR ACHIEVEMENT</span><h2>Daily progress</h2></div><span class="mini-spark">♡</span></div>
+            <div class="progress-content">
+              <div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><span>completed</span></div></div>
+              <div class="progress-message"><h3>Keep going!</h3><p>Every little effort counts. You're doing great.</p><button class="text-button" data-go="tasks">View tasks →</button></div>
+            </div>
+          </article>
+
+          <article class="panel schedule-panel">
+            <div class="panel-heading"><div><span class="eyebrow">PLAN YOUR DAY</span><h2>Today's schedule</h2></div><button class="text-button" data-go="timetable">View all →</button></div>
+            <div id="dashboardSchedule" class="schedule-list"></div>
+          </article>
+
+          <article class="panel deadline-panel">
+            <div class="panel-heading"><div><span class="eyebrow">DON'T MISS IT</span><h2>Upcoming tasks</h2></div><button class="text-button" data-go="tasks">View all →</button></div>
+            <div id="upcomingTasks" class="upcoming-list"></div>
+          </article>
+
+          <article class="panel task-preview">
+            <div class="panel-heading"><div><span class="eyebrow">STAY ON TRACK</span><h2>My tasks</h2></div><button class="text-button" data-go="tasks">See all →</button></div>
+            <div id="dashboardTasks" class="compact-task-list"></div>
+            <button class="primary-button small-button" data-open-task>＋ Add task</button>
+          </article>
+
+          <article class="panel quote-panel">
+            <div class="quote-art">✨</div>
+            <span class="eyebrow">A LITTLE REMINDER</span>
+            <h2>“Dream big.<br>Study hard.”</h2>
+            <p>Your future is created by what you do today.</p>
+            <div class="quote-books">📚 🌱</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="tasksPage">
+        <div class="section-heading"><div><span class="eyebrow">GET THINGS DONE</span><h1>My Tasks</h1><p>Organize your assignments and daily goals.</p></div><button class="primary-button" data-open-task>＋ Add new task</button></div>
+        <div class="toolbar"><input id="taskSearch" type="search" placeholder="Search tasks..."><select id="taskFilter"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select><select id="priorityFilter"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+        <div id="tasksList" class="tasks-grid"></div>
+      </section>
+
+      <section class="page" id="timetablePage">
+        <div class="section-heading"><div><span class="eyebrow">MAKE TIME FOR LEARNING</span><h1>Study Timetable</h1><p>A simple plan helps you stay consistent.</p></div><button class="primary-button" id="addSessionBtn">＋ Add session</button></div>
+        <div class="panel timetable-panel"><div class="timetable-intro"><span>📅</span><div><h2>Your weekly plan</h2><p>Add the subjects and times that work for you.</p></div></div><div id="timetableList" class="timetable-list"></div></div>
+      </section>
+
+      <section class="page" id="notesPage">
+        <div class="section-heading"><div><span class="eyebrow">SAVE WHAT YOU LEARN</span><h1>Study Notes</h1><p>Keep useful ideas and revision points in one place.</p></div><button class="primary-button" id="addNoteBtn">＋ New note</button></div>
+        <div class="toolbar"><input id="noteSearch" type="search" placeholder="Search your notes..."></div>
+        <div id="notesList" class="notes-grid"></div>
+      </section>
+
+      <section class="page" id="focusPage">
+        <div class="section-heading"><div><span class="eyebrow">FOCUS ON ONE THING</span><h1>Focus Timer</h1><p>Try a focused session, then take a short break.</p></div></div>
+        <div class="focus-wrap panel">
+          <div class="focus-label">POMODORO SESSION</div>
+          <div class="timer-mode"><button class="mode-button active" data-minutes="25">Focus · 25 min</button><button class="mode-button" data-minutes="5">Short break · 5 min</button><button class="mode-button" data-minutes="15">Long break · 15 min</button></div>
+          <div class="timer-circle"><div><strong id="timerDisplay">25:00</strong><span>TIME REMAINING</span></div></div>
+          <div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="secondary-button" id="timerReset">Reset</button></div>
+          <p class="focus-hint">Put distractions aside. You can do this! 🌷</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal">
+    <form class="modal" id="taskForm">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <span class="eyebrow">A NEW STEP FORWARD</span><h2 id="taskModalTitle">Add a new task</h2>
+      <input type="hidden" id="taskId">
+      <label>Task title<input id="taskTitle" required maxlength="70" placeholder="e.g. Complete React assignment"></label>
+      <label>Subject<input id="taskSubject" maxlength="40" placeholder="e.g. Web Development"></label>
+      <div class="form-row"><label>Due date<input id="taskDue" type="date"></label><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+      <label>Short description<textarea id="taskDescription" rows="3" placeholder="What do you need to do?"></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal>Cancel</button><button class="primary-button" type="submit">Save task</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="noteModal">
+    <form class="modal" id="noteForm">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <span class="eyebrow">YOUR IDEAS, SAVED</span><h2>Add a study note</h2>
+      <label>Note title<input id="noteTitle" required maxlength="60" placeholder="e.g. JavaScript basics"></label>
+      <label>Subject<input id="noteSubject" maxlength="40" placeholder="e.g. Programming"></label>
+      <label>Note content<textarea id="noteContent" rows="5" required placeholder="Write your revision notes here..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal>Cancel</button><button class="primary-button" type="submit">Save note</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="sessionModal">
+    <form class="modal" id="sessionForm">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <span class="eyebrow">PLAN A STUDY SESSION</span><h2>Add timetable session</h2>
+      <label>Subject<input id="sessionSubject" required placeholder="e.g. Mathematics"></label>
+      <div class="form-row"><label>Day<select id="sessionDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label><label>Time<input id="sessionTime" type="time" required></label></div>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal>Cancel</button><button class="primary-button" type="submit">Add session</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
